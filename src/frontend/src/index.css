@@ -1,0 +1,630 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Self-hosted fonts ────────────────────────────────────────────── */
+@font-face {
+  font-family: "PlayfairDisplay";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Parisienne";
+  src: url("/assets/fonts/Parisienne.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 1.25rem;
+
+    /* Bakery light palette */
+    --bakery-bg: 0.94 0.025 70; /* #F6EBDD warm cream */
+    --bakery-surface: 0.91 0.035 55; /* #F3DDD2 peach card */
+    --bakery-surface2: 0.97 0.015 60; /* lighter surface */
+    --bakery-accent: 0.68 0.085 42; /* #C7907A terracotta */
+    --bakery-accent-h: 0.72 0.1 42; /* hover accent */
+    --bakery-text: 0.17 0.018 45; /* #1F1A17 espresso */
+    --bakery-muted: 0.44 0.04 50; /* #6B5B54 warm gray */
+    --bakery-peach: 0.87 0.065 50; /* peach tint */
+    --bakery-pink: 0.84 0.065 355; /* pink tint */
+    --bakery-rose: 0.8 0.085 10; /* rose */
+    --bakery-cream: 0.97 0.018 72; /* near-white cream */
+
+    /* shadcn semantic tokens */
+    --background: 0.94 0.025 70;
+    --foreground: 0.17 0.018 45;
+    --card: 0.97 0.012 65;
+    --card-foreground: 0.17 0.018 45;
+    --popover: 0.97 0.012 65;
+    --popover-foreground: 0.17 0.018 45;
+    --primary: 0.68 0.085 42;
+    --primary-foreground: 0.97 0.012 65;
+    --secondary: 0.91 0.035 55;
+    --secondary-foreground: 0.17 0.018 45;
+    --muted: 0.91 0.025 60;
+    --muted-foreground: 0.44 0.04 50;
+    --accent: 0.87 0.055 50;
+    --accent-foreground: 0.17 0.018 45;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.87 0.03 55;
+    --input: 0.87 0.03 55;
+    --ring: 0.68 0.085 42;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.91 0.035 55;
+    --sidebar-foreground: 0.17 0.018 45;
+    --sidebar-primary: 0.68 0.085 42;
+    --sidebar-primary-foreground: 0.97 0.012 65;
+    --sidebar-accent: 0.87 0.055 50;
+    --sidebar-accent-foreground: 0.17 0.018 45;
+    --sidebar-border: 0.87 0.03 55;
+    --sidebar-ring: 0.68 0.085 42;
+  }
+
+  [data-theme="dark"] {
+    --bakery-bg: 0.14 0.02 40;
+    --bakery-surface: 0.2 0.025 42;
+    --bakery-surface2: 0.24 0.022 42;
+    --bakery-accent: 0.76 0.075 45;
+    --bakery-accent-h: 0.8 0.09 45;
+    --bakery-text: 0.93 0.022 68;
+    --bakery-muted: 0.65 0.03 55;
+    --bakery-cream: 0.93 0.022 68;
+
+    --background: 0.14 0.02 40;
+    --foreground: 0.93 0.022 68;
+    --card: 0.2 0.025 42;
+    --card-foreground: 0.93 0.022 68;
+    --popover: 0.2 0.025 42;
+    --popover-foreground: 0.93 0.022 68;
+    --primary: 0.76 0.075 45;
+    --primary-foreground: 0.17 0.018 45;
+    --secondary: 0.24 0.022 42;
+    --secondary-foreground: 0.93 0.022 68;
+    --muted: 0.24 0.022 42;
+    --muted-foreground: 0.65 0.03 55;
+    --accent: 0.28 0.025 42;
+    --accent-foreground: 0.93 0.022 68;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.76 0.075 45;
+    --sidebar: 0.2 0.025 42;
+    --sidebar-foreground: 0.93 0.022 68;
+    --sidebar-primary: 0.76 0.075 45;
+    --sidebar-primary-foreground: 0.17 0.018 45;
+    --sidebar-accent: 0.28 0.025 42;
+    --sidebar-accent-foreground: 0.93 0.022 68;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.76 0.075 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
+    background-color: oklch(var(--bakery-bg));
+    color: oklch(var(--bakery-text));
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Scroll Reveal ─────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ─── Loading Screen ────────────────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: oklch(var(--bakery-bg));
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loading-spinner {
+  font-size: 3.5rem;
+  animation: spinBounce 1s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes spinBounce {
+  0%,
+  100% {
+    transform: rotate(-15deg) scale(1);
+  }
+  50% {
+    transform: rotate(15deg) scale(1.15);
+  }
+}
+.loading-dots span {
+  animation: dotPulse 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ─── Navbar ────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s
+    ease;
+  padding: 0.75rem 1rem;
+}
+.navbar.scrolled {
+  background: rgba(246, 235, 221, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 2px 24px rgba(199, 144, 122, 0.12);
+}
+[data-theme="dark"] .navbar.scrolled {
+  background: rgba(26, 18, 16, 0.82);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Hero Gradient Animation ───────────────────────────────────────── */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #fad1b4 0%,
+    #f3a0b8 40%,
+    #e5b2d2 70%,
+    #c7d8f0 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+[data-theme="dark"] .hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #3d1e14 0%,
+    #2d1525 40%,
+    #1a1035 70%,
+    #0d1a2e 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* ─── Float Animation (hero image) ─────────────────────────────────── */
+@keyframes floatAnim {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.float-anim {
+  animation: floatAnim 4s ease-in-out infinite;
+}
+
+/* ─── Particle Emojis ───────────────────────────────────────────────── */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.particle {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.5rem;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Glass Card ────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+[data-theme="dark"] .glass {
+  background: rgba(30, 20, 16, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(199, 144, 122, 0.15);
+}
+[data-theme="dark"] .glass-card {
+  background: rgba(42, 31, 26, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ─── Product Cards ─────────────────────────────────────────────────── */
+.menu-card {
+  background: oklch(var(--card));
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(199, 144, 122, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+.menu-card:hover {
+  box-shadow: 0 12px 40px rgba(199, 144, 122, 0.22);
+}
+.menu-card .card-img-wrap {
+  overflow: hidden;
+  height: 200px;
+}
+.menu-card .card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.menu-card:hover .card-img-wrap img {
+  transform: scale(1.07);
+}
+
+/* ─── Bakery Button ─────────────────────────────────────────────────── */
+.btn-bakery {
+  position: relative;
+  overflow: hidden;
+  background: oklch(var(--bakery-accent));
+  color: oklch(var(--bakery-cream));
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  padding: 0.65rem 1.75rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-bakery:hover {
+  transform: translateY(-2px);
+  background: oklch(var(--bakery-accent-h));
+  box-shadow: 0 6px 20px rgba(199, 144, 122, 0.35);
+}
+.btn-bakery:active {
+  transform: translateY(0);
+}
+.btn-bakery .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid oklch(var(--bakery-cream));
+  color: oklch(var(--bakery-cream));
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: white;
+}
+
+/* ─── Section Headings ──────────────────────────────────────────────── */
+.section-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: oklch(var(--bakery-text));
+}
+.section-subtitle {
+  font-family: "Poppins", sans-serif;
+  color: oklch(var(--bakery-muted));
+  font-size: 1rem;
+}
+
+/* ─── Gallery ───────────────────────────────────────────────────────── */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
+.gallery-item .gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(199, 144, 122, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  font-size: 2rem;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* ─── Testimonials ──────────────────────────────────────────────────── */
+.testimonial-card {
+  background: oklch(var(--card));
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(199, 144, 122, 0.1);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ─── WhatsApp Pulse ────────────────────────────────────────────────── */
+@keyframes waPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+.wa-button {
+  animation: waPulse 2s ease-in-out infinite;
+}
+
+/* ─── Category Tabs ─────────────────────────────────────────────────── */
+.cat-tab {
+  padding: 0.5rem 1.4rem;
+  border-radius: 50px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  background: oklch(var(--bakery-surface));
+  color: oklch(var(--bakery-muted));
+}
+.cat-tab.active,
+.cat-tab:hover {
+  background: oklch(var(--bakery-accent));
+  color: oklch(var(--bakery-cream));
+  border-color: oklch(var(--bakery-accent));
+}
+
+/* ─── Badge ─────────────────────────────────────────────────────────── */
+.badge-hot {
+  background: linear-gradient(135deg, #ff6b6b, #ff4757);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+}
+.badge-best {
+  background: linear-gradient(135deg, #ffd700, #ffa502);
+  color: #1a0f00;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Lightbox ──────────────────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: 16px;
+  object-fit: contain;
+  animation: zoomIn 0.3s ease;
+}
+@keyframes zoomIn {
+  from {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─── Stats Cards ───────────────────────────────────────────────────── */
+.stat-card {
+  background: oklch(var(--bakery-surface));
+  border-radius: 20px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(199, 144, 122, 0.1);
+  transition: transform 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--bakery-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--bakery-accent));
+  border-radius: 99px;
+}
+
+/* ─── Smooth Scroll Offset for sticky nav ──────────────────────────── */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ─── Order form ────────────────────────────────────────────────────── */
+.order-panel {
+  background: oklch(var(--card));
+  border-radius: 28px;
+  box-shadow: 0 8px 40px rgba(199, 144, 122, 0.14);
+}
+
+/* ─── Responsive grid helpers ───────────────────────────────────────── */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
